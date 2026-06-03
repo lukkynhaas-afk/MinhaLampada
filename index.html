@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha lâmpada mágica</title>
+    <style>
+        /* Mudamos para um layout simples e sem risco de travamento */
+        body {
+            background-color: lightpink;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 40px 20px;
+            margin: 0;
+        }
+
+        .bloco-arte {
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        /* O Cilindro com a bandeira LGBT */
+        .cilindro {
+            width: 100px;
+            height: 180px;
+            border-radius: 50px 50px 20px 20px;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            padding: 10px;
+            box-sizing: border-box;
+            margin: 0 auto;
+            
+            background: linear-gradient(
+                to bottom,
+                #E40303 16.66%,
+                #FF8C00 16.66% 33.33%,
+                #FFED00 33.33% 50%,
+                #008026 50% 66.66%,
+                #24408E 66.66% 83.33%,
+                #732982 83.33%
+            );
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        /* Linha das duas bolas embaixo do cilindro */
+        .linha-bolas {
+            display: flex;
+            justify-content: center;
+            margin-top: -15px; /* Faz as bolas subirem um pouquinho para encostar no cilindro */
+        }
+
+        /* As duas bolas cor de pele com os pelinhos de texto */
+        .bola {
+            width: 80px;
+            height: 80px;
+            background-color: #F5DEB3; /* Cor de pele */
+            border-radius: 50%;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #5c4033; /* Cor dos pelos */
+            font-family: monospace;
+            font-size: 16px;
+            line-height: 10px;
+            margin: 0 -2px; /* Garante que elas fiquem coladas uma na outra */
+        }
+
+        /* Estilo da Lâmpada */
+        .lampada {
+            width: 70px;
+            height: 110px;
+            background-color: #ccc;
+            border-radius: 50% 50% 15% 15%;
+            margin: 30px auto;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+
+        /* Lâmpada acesa */
+        .lampada.ligada {
+            background-color: #ffeb3b;
+            box-shadow: 0 0 60px #ffeb3b;
+        }
+
+        /* Botão de ligar */
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 25px;
+            background-color: #fff;
+            color: #333;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bloco-arte">
+        <div class="cilindro">Gabriel acendeu</div>
+        <div class="linha-bolas">
+            <div class="bola">,,,<br>,,,</div>
+            <div class="bola">,,,<br>,,,</div>
+        </div>
+    </div>
+
+    <div id="lampada" class="lampada"></div>
+    <button onclick="alternarLuz()">Ligar / Desligar</button>
+
+    <script>
+        function alternarLuz() {
+            document.getElementById('lampada').classList.toggle('ligada');
+        }
+    </script>
+
+</body>
+</html>
